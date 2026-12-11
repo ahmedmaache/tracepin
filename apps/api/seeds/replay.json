@@ -1,0 +1,1068 @@
+{
+  "events": [
+    {
+      "kind": "action",
+      "at": 1767225608100,
+      "selector": "#add-to-cart",
+      "message": "Click #add-to-cart"
+    },
+    {
+      "kind": "action",
+      "at": 1767225608320,
+      "selector": "#add-to-cart",
+      "message": "Click #add-to-cart"
+    },
+    {
+      "kind": "action",
+      "at": 1767225608540,
+      "selector": "#add-to-cart",
+      "message": "Click #add-to-cart"
+    },
+    {
+      "kind": "rage",
+      "at": 1767225608540,
+      "selector": "#add-to-cart",
+      "message": "Repeated clicks on #add-to-cart",
+      "errorType": "Rage click"
+    },
+    {
+      "kind": "action",
+      "at": 1767225614960,
+      "selector": "#add-to-cart",
+      "message": "Click #add-to-cart"
+    }
+  ],
+  "replay": [
+    {
+      "type": 4,
+      "data": {
+        "href": "https://forma.store/products/luna-sofa",
+        "width": 1200,
+        "height": 548
+      },
+      "timestamp": 0
+    },
+    {
+      "type": 2,
+      "data": {
+        "node": {
+          "type": 0,
+          "childNodes": [
+            {
+              "type": 1,
+              "name": "html",
+              "publicId": "",
+              "systemId": "",
+              "id": 2
+            },
+            {
+              "type": 2,
+              "tagName": "html",
+              "attributes": { "lang": "en" },
+              "childNodes": [
+                {
+                  "type": 2,
+                  "tagName": "head",
+                  "attributes": {},
+                  "childNodes": [
+                    {
+                      "type": 2,
+                      "tagName": "meta",
+                      "attributes": { "charset": "utf-8" },
+                      "childNodes": [],
+                      "id": 5
+                    },
+                    {
+                      "type": 2,
+                      "tagName": "title",
+                      "attributes": {},
+                      "childNodes": [
+                        { "type": 3, "textContent": "*****", "id": 7 }
+                      ],
+                      "id": 6
+                    },
+                    {
+                      "type": 2,
+                      "tagName": "style",
+                      "attributes": {
+                        "_cssText": "* { box-sizing: border-box; }body { margin: 0px; background: rgb(255, 255, 255); color: rgb(36, 37, 34); font: 16px Arial, sans-serif; }header { height: 74px; padding: 0px 64px; display: flex; align-items: center; border-bottom: 1px solid rgb(238, 238, 238); gap: 42px; }header strong { font: bold 34px Georgia; letter-spacing: -2px; margin-right: 28px; }header span { font-weight: 500; letter-spacing: 0.1px; }header svg:first-of-type { margin-left: auto; }main { display: grid; grid-template-columns: 1.14fr 1fr; gap: 66px; padding: 33px 64px 38px; }.photo { height: 404px; position: relative; overflow: hidden; border-radius: 11px; }img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }aside { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }h1 { font: 500 44px / 1.15 Georgia; margin: 12px 0px 9px; letter-spacing: -1.4px; }.price { font-size: 23px; letter-spacing: -0.3px; }p { font-size: 18px; color: rgb(112, 111, 107); line-height: 1.5; margin: 18px 0px 23px; }small { color: rgb(115, 114, 110); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }button { display: flex; justify-content: center; align-items: center; gap: 12px; background: rgb(36, 36, 34); border: 0px; border-radius: 7px; font: 600 18px Arial; width: 100%; height: 57px; color: white; position: relative; }.colors { display: flex; gap: 14px; margin: 13px 3px 25px; }.colors i { width: 27px; height: 27px; border-radius: 50%; background: rgb(193, 83, 48); }.colors i:first-child { outline: rgb(43, 40, 37) solid 2px; outline-offset: 3px; }.colors i:nth-child(2) { background: rgb(215, 200, 181); }.colors i:nth-child(3) { background: rgb(133, 142, 119); }.colors i:nth-child(4) { background: rgb(68, 69, 68); }nav { position: absolute; bottom: 16px; left: 50%; display: flex; gap: 7px; }nav i { background: rgba(255, 255, 255, 0.533); width: 8px; height: 8px; border-radius: 50%; }nav i:first-child { background: white; }"
+                      },
+                      "childNodes": [],
+                      "id": 8
+                    }
+                  ],
+                  "id": 4
+                },
+                { "type": 3, "textContent": "\n", "id": 9 },
+                {
+                  "type": 2,
+                  "tagName": "body",
+                  "attributes": {},
+                  "childNodes": [
+                    { "type": 3, "textContent": "\n", "id": 11 },
+                    {
+                      "type": 2,
+                      "tagName": "header",
+                      "attributes": {},
+                      "childNodes": [
+                        {
+                          "type": 2,
+                          "tagName": "strong",
+                          "attributes": {},
+                          "childNodes": [
+                            { "type": 3, "textContent": "forma.", "id": 14 }
+                          ],
+                          "id": 13
+                        },
+                        {
+                          "type": 2,
+                          "tagName": "span",
+                          "attributes": {},
+                          "childNodes": [
+                            { "type": 3, "textContent": "Shop", "id": 16 }
+                          ],
+                          "id": 15
+                        },
+                        {
+                          "type": 2,
+                          "tagName": "span",
+                          "attributes": {},
+                          "childNodes": [
+                            {
+                              "type": 3,
+                              "textContent": "Collections",
+                              "id": 18
+                            }
+                          ],
+                          "id": 17
+                        },
+                        {
+                          "type": 2,
+                          "tagName": "span",
+                          "attributes": {},
+                          "childNodes": [
+                            { "type": 3, "textContent": "About", "id": 20 }
+                          ],
+                          "id": 19
+                        },
+                        {
+                          "type": 2,
+                          "tagName": "svg",
+                          "attributes": {
+                            "width": "26",
+                            "height": "26",
+                            "viewBox": "0 0 24 24",
+                            "stroke": "currentColor",
+                            "stroke-width": "1.6",
+                            "fill": "none"
+                          },
+                          "childNodes": [
+                            {
+                              "type": 2,
+                              "tagName": "circle",
+                              "attributes": {
+                                "cx": "10",
+                                "cy": "10",
+                                "r": "7"
+                              },
+                              "childNodes": [],
+                              "isSVG": true,
+                              "id": 22
+                            },
+                            {
+                              "type": 2,
+                              "tagName": "path",
+                              "attributes": { "d": "M15 15l6 6" },
+                              "childNodes": [],
+                              "isSVG": true,
+                              "id": 23
+                            }
+                          ],
+                          "isSVG": true,
+                          "id": 21
+                        },
+                        {
+                          "type": 2,
+                          "tagName": "svg",
+                          "attributes": {
+                            "width": "26",
+                            "height": "26",
+                            "viewBox": "0 0 24 24",
+                            "stroke": "currentColor",
+                            "stroke-width": "1.6",
+                            "fill": "none"
+                          },
+                          "childNodes": [
+                            {
+                              "type": 2,
+                              "tagName": "path",
+                              "attributes": {
+                                "d": "M4 7h16l1 15H3L4 7ZM8 10V6a4 4 0 018 0v4"
+                              },
+                              "childNodes": [],
+                              "isSVG": true,
+                              "id": 25
+                            }
+                          ],
+                          "isSVG": true,
+                          "id": 24
+                        }
+                      ],
+                      "id": 12
+                    },
+                    { "type": 3, "textContent": "\n", "id": 26 },
+                    {
+                      "type": 2,
+                      "tagName": "main",
+                      "attributes": {},
+                      "childNodes": [
+                        {
+                          "type": 2,
+                          "tagName": "div",
+                          "attributes": { "class": "photo" },
+                          "childNodes": [
+                            {
+                              "type": 2,
+                              "tagName": "img",
+                              "attributes": {
+                                "alt": "Terracotta sofa",
+                                "src": "/sofa.jpg"
+                              },
+                              "childNodes": [],
+                              "id": 29
+                            },
+                            {
+                              "type": 2,
+                              "tagName": "nav",
+                              "attributes": {},
+                              "childNodes": [
+                                {
+                                  "type": 2,
+                                  "tagName": "i",
+                                  "attributes": {},
+                                  "childNodes": [],
+                                  "id": 31
+                                },
+                                {
+                                  "type": 2,
+                                  "tagName": "i",
+                                  "attributes": {},
+                                  "childNodes": [],
+                                  "id": 32
+                                },
+                                {
+                                  "type": 2,
+                                  "tagName": "i",
+                                  "attributes": {},
+                                  "childNodes": [],
+                                  "id": 33
+                                }
+                              ],
+                              "id": 30
+                            }
+                          ],
+                          "id": 28
+                        },
+                        { "type": 3, "textContent": "\n", "id": 34 },
+                        {
+                          "type": 2,
+                          "tagName": "aside",
+                          "attributes": {},
+                          "childNodes": [
+                            {
+                              "type": 2,
+                              "tagName": "small",
+                              "attributes": {},
+                              "childNodes": [
+                                {
+                                  "type": 3,
+                                  "textContent": "Living room   /   Sofas",
+                                  "id": 37
+                                }
+                              ],
+                              "id": 36
+                            },
+                            {
+                              "type": 2,
+                              "tagName": "h1",
+                              "attributes": {},
+                              "childNodes": [
+                                {
+                                  "type": 3,
+                                  "textContent": "Luna Sofa",
+                                  "id": 39
+                                }
+                              ],
+                              "id": 38
+                            },
+                            {
+                              "type": 2,
+                              "tagName": "div",
+                              "attributes": { "class": "price" },
+                              "childNodes": [
+                                { "type": 3, "textContent": "$1,299", "id": 41 }
+                              ],
+                              "id": 40
+                            },
+                            { "type": 3, "textContent": "\n", "id": 42 },
+                            {
+                              "type": 2,
+                              "tagName": "p",
+                              "attributes": {},
+                              "childNodes": [
+                                {
+                                  "type": 3,
+                                  "textContent": "A low-profile silhouette with deep, generous seating. Upholstered in soft, textured fabric.",
+                                  "id": 44
+                                }
+                              ],
+                              "id": 43
+                            },
+                            { "type": 3, "textContent": "\n", "id": 45 },
+                            {
+                              "type": 2,
+                              "tagName": "div",
+                              "attributes": {},
+                              "childNodes": [
+                                {
+                                  "type": 2,
+                                  "tagName": "b",
+                                  "attributes": {},
+                                  "childNodes": [
+                                    {
+                                      "type": 3,
+                                      "textContent": "Color",
+                                      "id": 48
+                                    }
+                                  ],
+                                  "id": 47
+                                },
+                                {
+                                  "type": 3,
+                                  "textContent": "   Terracotta",
+                                  "id": 49
+                                }
+                              ],
+                              "id": 46
+                            },
+                            { "type": 3, "textContent": "\n", "id": 50 },
+                            {
+                              "type": 2,
+                              "tagName": "div",
+                              "attributes": { "class": "colors" },
+                              "childNodes": [
+                                {
+                                  "type": 2,
+                                  "tagName": "i",
+                                  "attributes": {},
+                                  "childNodes": [],
+                                  "id": 52
+                                },
+                                {
+                                  "type": 2,
+                                  "tagName": "i",
+                                  "attributes": {},
+                                  "childNodes": [],
+                                  "id": 53
+                                },
+                                {
+                                  "type": 2,
+                                  "tagName": "i",
+                                  "attributes": {},
+                                  "childNodes": [],
+                                  "id": 54
+                                },
+                                {
+                                  "type": 2,
+                                  "tagName": "i",
+                                  "attributes": {},
+                                  "childNodes": [],
+                                  "id": 55
+                                }
+                              ],
+                              "id": 51
+                            },
+                            { "type": 3, "textContent": "\n", "id": 56 },
+                            {
+                              "type": 2,
+                              "tagName": "button",
+                              "attributes": { "id": "add-to-cart" },
+                              "childNodes": [
+                                {
+                                  "type": 2,
+                                  "tagName": "svg",
+                                  "attributes": {
+                                    "width": "21",
+                                    "height": "21",
+                                    "viewBox": "0 0 24 24",
+                                    "stroke": "currentColor",
+                                    "stroke-width": "1.6",
+                                    "fill": "none"
+                                  },
+                                  "childNodes": [
+                                    {
+                                      "type": 2,
+                                      "tagName": "path",
+                                      "attributes": {
+                                        "d": "M4 7h16l1 15H3L4 7ZM8 10V6a4 4 0 018 0v4"
+                                      },
+                                      "childNodes": [],
+                                      "isSVG": true,
+                                      "id": 59
+                                    }
+                                  ],
+                                  "isSVG": true,
+                                  "id": 58
+                                },
+                                {
+                                  "type": 3,
+                                  "textContent": "Add to cart",
+                                  "id": 60
+                                }
+                              ],
+                              "id": 57
+                            }
+                          ],
+                          "id": 35
+                        }
+                      ],
+                      "id": 27
+                    },
+                    { "type": 3, "textContent": "\n", "id": 61 }
+                  ],
+                  "id": 10
+                }
+              ],
+              "id": 3
+            }
+          ],
+          "id": 1
+        },
+        "initialOffset": { "left": 0, "top": 0 }
+      },
+      "timestamp": 0
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 1,
+        "positions": [{ "x": 280, "y": 206, "id": 29, "timeOffset": 0 }]
+      },
+      "timestamp": 500
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 1,
+        "positions": [{ "x": 315, "y": 218, "id": 29, "timeOffset": 0 }]
+      },
+      "timestamp": 3750
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 1,
+        "positions": [{ "x": 731, "y": 361, "id": 46, "timeOffset": 0 }]
+      },
+      "timestamp": 5700
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 1,
+        "positions": [{ "x": 951, "y": 445, "id": 57, "timeOffset": 0 }]
+      },
+      "timestamp": 7100
+    },
+    {
+      "type": 3,
+      "data": { "source": 2, "type": 1, "id": 57, "x": 951, "y": 445 },
+      "timestamp": 7100
+    },
+    {
+      "type": 3,
+      "data": { "source": 2, "type": 5, "id": 57 },
+      "timestamp": 7100
+    },
+    {
+      "type": 3,
+      "data": { "source": 2, "type": 0, "id": 57, "x": 951, "y": 445 },
+      "timestamp": 7100
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 2,
+        "id": 57,
+        "x": 951,
+        "y": 445,
+        "pointerType": 0
+      },
+      "timestamp": 7100
+    },
+    {
+      "type": 3,
+      "data": { "source": 2, "type": 1, "id": 57, "x": 951, "y": 445 },
+      "timestamp": 7320
+    },
+    {
+      "type": 3,
+      "data": { "source": 2, "type": 0, "id": 57, "x": 951, "y": 445 },
+      "timestamp": 7320
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 2,
+        "id": 57,
+        "x": 951,
+        "y": 445,
+        "pointerType": 0
+      },
+      "timestamp": 7320
+    },
+    {
+      "type": 3,
+      "data": { "source": 2, "type": 1, "id": 57, "x": 951, "y": 445 },
+      "timestamp": 7540
+    },
+    {
+      "type": 3,
+      "data": { "source": 2, "type": 0, "id": 57, "x": 951, "y": 445 },
+      "timestamp": 7540
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 2,
+        "id": 57,
+        "x": 951,
+        "y": 445,
+        "pointerType": 0
+      },
+      "timestamp": 7540
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 1,
+        "positions": [
+          { "x": 951, "y": 445, "id": 57, "timeOffset": -280 },
+          { "x": 951, "y": 445, "id": 57, "timeOffset": -60 }
+        ]
+      },
+      "timestamp": 7600
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 0,
+        "texts": [],
+        "attributes": [
+          { "id": 57, "attributes": { "style": "opacity: 0.67;" } }
+        ],
+        "removes": [],
+        "adds": []
+      },
+      "timestamp": 10760
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 0,
+        "texts": [],
+        "attributes": [{ "id": 57, "attributes": { "style": "opacity: 1;" } }],
+        "removes": [],
+        "adds": []
+      },
+      "timestamp": 11960
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 1,
+        "positions": [{ "x": 822, "y": 440, "id": 57, "timeOffset": 0 }]
+      },
+      "timestamp": 11960
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 1,
+        "positions": [{ "x": 946, "y": 447, "id": 57, "timeOffset": 0 }]
+      },
+      "timestamp": 13960
+    },
+    {
+      "type": 3,
+      "data": { "source": 2, "type": 1, "id": 57, "x": 946, "y": 447 },
+      "timestamp": 13960
+    },
+    {
+      "type": 3,
+      "data": { "source": 2, "type": 0, "id": 57, "x": 946, "y": 447 },
+      "timestamp": 13960
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 2,
+        "type": 2,
+        "id": 57,
+        "x": 946,
+        "y": 447,
+        "pointerType": 0
+      },
+      "timestamp": 13960
+    },
+    {
+      "type": 3,
+      "data": {
+        "source": 1,
+        "positions": [{ "x": 654, "y": 290, "id": 27, "timeOffset": 0 }]
+      },
+      "timestamp": 23960
+    },
+    {
+      "type": 4,
+      "data": {
+        "href": "https://forma.store/products/luna-sofa",
+        "width": 1200,
+        "height": 548
+      },
+      "timestamp": 23960
+    },
+    {
+      "type": 2,
+      "data": {
+        "node": {
+          "type": 0,
+          "childNodes": [
+            {
+              "type": 1,
+              "name": "html",
+              "publicId": "",
+              "systemId": "",
+              "id": 2
+            },
+            {
+              "type": 2,
+              "tagName": "html",
+              "attributes": { "lang": "en" },
+              "childNodes": [
+                {
+                  "type": 2,
+                  "tagName": "head",
+                  "attributes": {},
+                  "childNodes": [
+                    {
+                      "type": 2,
+                      "tagName": "meta",
+                      "attributes": { "charset": "utf-8" },
+                      "childNodes": [],
+                      "id": 5
+                    },
+                    {
+                      "type": 2,
+                      "tagName": "title",
+                      "attributes": {},
+                      "childNodes": [
+                        { "type": 3, "textContent": "*****", "id": 7 }
+                      ],
+                      "id": 6
+                    },
+                    {
+                      "type": 2,
+                      "tagName": "style",
+                      "attributes": {
+                        "_cssText": "* { box-sizing: border-box; }body { margin: 0px; background: rgb(255, 255, 255); color: rgb(36, 37, 34); font: 16px Arial, sans-serif; }header { height: 74px; padding: 0px 64px; display: flex; align-items: center; border-bottom: 1px solid rgb(238, 238, 238); gap: 42px; }header strong { font: bold 34px Georgia; letter-spacing: -2px; margin-right: 28px; }header span { font-weight: 500; letter-spacing: 0.1px; }header svg:first-of-type { margin-left: auto; }main { display: grid; grid-template-columns: 1.14fr 1fr; gap: 66px; padding: 33px 64px 38px; }.photo { height: 404px; position: relative; overflow: hidden; border-radius: 11px; }img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }aside { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }h1 { font: 500 44px / 1.15 Georgia; margin: 12px 0px 9px; letter-spacing: -1.4px; }.price { font-size: 23px; letter-spacing: -0.3px; }p { font-size: 18px; color: rgb(112, 111, 107); line-height: 1.5; margin: 18px 0px 23px; }small { color: rgb(115, 114, 110); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }button { display: flex; justify-content: center; align-items: center; gap: 12px; background: rgb(36, 36, 34); border: 0px; border-radius: 7px; font: 600 18px Arial; width: 100%; height: 57px; color: white; position: relative; }.colors { display: flex; gap: 14px; margin: 13px 3px 25px; }.colors i { width: 27px; height: 27px; border-radius: 50%; background: rgb(193, 83, 48); }.colors i:first-child { outline: rgb(43, 40, 37) solid 2px; outline-offset: 3px; }.colors i:nth-child(2) { background: rgb(215, 200, 181); }.colors i:nth-child(3) { background: rgb(133, 142, 119); }.colors i:nth-child(4) { background: rgb(68, 69, 68); }nav { position: absolute; bottom: 16px; left: 50%; display: flex; gap: 7px; }nav i { background: rgba(255, 255, 255, 0.533); width: 8px; height: 8px; border-radius: 50%; }nav i:first-child { background: white; }"
+                      },
+                      "childNodes": [],
+                      "id": 8
+                    }
+                  ],
+                  "id": 4
+                },
+                { "type": 3, "textContent": "\n", "id": 9 },
+                {
+                  "type": 2,
+                  "tagName": "body",
+                  "attributes": {},
+                  "childNodes": [
+                    { "type": 3, "textContent": "\n", "id": 11 },
+                    {
+                      "type": 2,
+                      "tagName": "header",
+                      "attributes": {},
+                      "childNodes": [
+                        {
+                          "type": 2,
+                          "tagName": "strong",
+                          "attributes": {},
+                          "childNodes": [
+                            { "type": 3, "textContent": "forma.", "id": 14 }
+                          ],
+                          "id": 13
+                        },
+                        {
+                          "type": 2,
+                          "tagName": "span",
+                          "attributes": {},
+                          "childNodes": [
+                            { "type": 3, "textContent": "Shop", "id": 16 }
+                          ],
+                          "id": 15
+                        },
+                        {
+                          "type": 2,
+                          "tagName": "span",
+                          "attributes": {},
+                          "childNodes": [
+                            {
+                              "type": 3,
+                              "textContent": "Collections",
+                              "id": 18
+                            }
+                          ],
+                          "id": 17
+                        },
+                        {
+                          "type": 2,
+                          "tagName": "span",
+                          "attributes": {},
+                          "childNodes": [
+                            { "type": 3, "textContent": "About", "id": 20 }
+                          ],
+                          "id": 19
+                        },
+                        {
+                          "type": 2,
+                          "tagName": "svg",
+                          "attributes": {
+                            "width": "26",
+                            "height": "26",
+                            "viewBox": "0 0 24 24",
+                            "stroke": "currentColor",
+                            "stroke-width": "1.6",
+                            "fill": "none"
+                          },
+                          "childNodes": [
+                            {
+                              "type": 2,
+                              "tagName": "circle",
+                              "attributes": {
+                                "cx": "10",
+                                "cy": "10",
+                                "r": "7"
+                              },
+                              "childNodes": [],
+                              "isSVG": true,
+                              "id": 22
+                            },
+                            {
+                              "type": 2,
+                              "tagName": "path",
+                              "attributes": { "d": "M15 15l6 6" },
+                              "childNodes": [],
+                              "isSVG": true,
+                              "id": 23
+                            }
+                          ],
+                          "isSVG": true,
+                          "id": 21
+                        },
+                        {
+                          "type": 2,
+                          "tagName": "svg",
+                          "attributes": {
+                            "width": "26",
+                            "height": "26",
+                            "viewBox": "0 0 24 24",
+                            "stroke": "currentColor",
+                            "stroke-width": "1.6",
+                            "fill": "none"
+                          },
+                          "childNodes": [
+                            {
+                              "type": 2,
+                              "tagName": "path",
+                              "attributes": {
+                                "d": "M4 7h16l1 15H3L4 7ZM8 10V6a4 4 0 018 0v4"
+                              },
+                              "childNodes": [],
+                              "isSVG": true,
+                              "id": 25
+                            }
+                          ],
+                          "isSVG": true,
+                          "id": 24
+                        }
+                      ],
+                      "id": 12
+                    },
+                    { "type": 3, "textContent": "\n", "id": 26 },
+                    {
+                      "type": 2,
+                      "tagName": "main",
+                      "attributes": {},
+                      "childNodes": [
+                        {
+                          "type": 2,
+                          "tagName": "div",
+                          "attributes": { "class": "photo" },
+                          "childNodes": [
+                            {
+                              "type": 2,
+                              "tagName": "img",
+                              "attributes": {
+                                "alt": "Terracotta sofa",
+                                "src": "/sofa.jpg"
+                              },
+                              "childNodes": [],
+                              "id": 29
+                            },
+                            {
+                              "type": 2,
+                              "tagName": "nav",
+                              "attributes": {},
+                              "childNodes": [
+                                {
+                                  "type": 2,
+                                  "tagName": "i",
+                                  "attributes": {},
+                                  "childNodes": [],
+                                  "id": 31
+                                },
+                                {
+                                  "type": 2,
+                                  "tagName": "i",
+                                  "attributes": {},
+                                  "childNodes": [],
+                                  "id": 32
+                                },
+                                {
+                                  "type": 2,
+                                  "tagName": "i",
+                                  "attributes": {},
+                                  "childNodes": [],
+                                  "id": 33
+                                }
+                              ],
+                              "id": 30
+                            }
+                          ],
+                          "id": 28
+                        },
+                        { "type": 3, "textContent": "\n", "id": 34 },
+                        {
+                          "type": 2,
+                          "tagName": "aside",
+                          "attributes": {},
+                          "childNodes": [
+                            {
+                              "type": 2,
+                              "tagName": "small",
+                              "attributes": {},
+                              "childNodes": [
+                                {
+                                  "type": 3,
+                                  "textContent": "Living room   /   Sofas",
+                                  "id": 37
+                                }
+                              ],
+                              "id": 36
+                            },
+                            {
+                              "type": 2,
+                              "tagName": "h1",
+                              "attributes": {},
+                              "childNodes": [
+                                {
+                                  "type": 3,
+                                  "textContent": "Luna Sofa",
+                                  "id": 39
+                                }
+                              ],
+                              "id": 38
+                            },
+                            {
+                              "type": 2,
+                              "tagName": "div",
+                              "attributes": { "class": "price" },
+                              "childNodes": [
+                                { "type": 3, "textContent": "$1,299", "id": 41 }
+                              ],
+                              "id": 40
+                            },
+                            { "type": 3, "textContent": "\n", "id": 42 },
+                            {
+                              "type": 2,
+                              "tagName": "p",
+                              "attributes": {},
+                              "childNodes": [
+                                {
+                                  "type": 3,
+                                  "textContent": "A low-profile silhouette with deep, generous seating. Upholstered in soft, textured fabric.",
+                                  "id": 44
+                                }
+                              ],
+                              "id": 43
+                            },
+                            { "type": 3, "textContent": "\n", "id": 45 },
+                            {
+                              "type": 2,
+                              "tagName": "div",
+                              "attributes": {},
+                              "childNodes": [
+                                {
+                                  "type": 2,
+                                  "tagName": "b",
+                                  "attributes": {},
+                                  "childNodes": [
+                                    {
+                                      "type": 3,
+                                      "textContent": "Color",
+                                      "id": 48
+                                    }
+                                  ],
+                                  "id": 47
+                                },
+                                {
+                                  "type": 3,
+                                  "textContent": "   Terracotta",
+                                  "id": 49
+                                }
+                              ],
+                              "id": 46
+                            },
+                            { "type": 3, "textContent": "\n", "id": 50 },
+                            {
+                              "type": 2,
+                              "tagName": "div",
+                              "attributes": { "class": "colors" },
+                              "childNodes": [
+                                {
+                                  "type": 2,
+                                  "tagName": "i",
+                                  "attributes": {},
+                                  "childNodes": [],
+                                  "id": 52
+                                },
+                                {
+                                  "type": 2,
+                                  "tagName": "i",
+                                  "attributes": {},
+                                  "childNodes": [],
+                                  "id": 53
+                                },
+                                {
+                                  "type": 2,
+                                  "tagName": "i",
+                                  "attributes": {},
+                                  "childNodes": [],
+                                  "id": 54
+                                },
+                                {
+                                  "type": 2,
+                                  "tagName": "i",
+                                  "attributes": {},
+                                  "childNodes": [],
+                                  "id": 55
+                                }
+                              ],
+                              "id": 51
+                            },
+                            { "type": 3, "textContent": "\n", "id": 56 },
+                            {
+                              "type": 2,
+                              "tagName": "button",
+                              "attributes": {
+                                "id": "add-to-cart",
+                                "style": "opacity: 1;"
+                              },
+                              "childNodes": [
+                                {
+                                  "type": 2,
+                                  "tagName": "svg",
+                                  "attributes": {
+                                    "width": "21",
+                                    "height": "21",
+                                    "viewBox": "0 0 24 24",
+                                    "stroke": "currentColor",
+                                    "stroke-width": "1.6",
+                                    "fill": "none"
+                                  },
+                                  "childNodes": [
+                                    {
+                                      "type": 2,
+                                      "tagName": "path",
+                                      "attributes": {
+                                        "d": "M4 7h16l1 15H3L4 7ZM8 10V6a4 4 0 018 0v4"
+                                      },
+                                      "childNodes": [],
+                                      "isSVG": true,
+                                      "id": 59
+                                    }
+                                  ],
+                                  "isSVG": true,
+                                  "id": 58
+                                },
+                                {
+                                  "type": 3,
+                                  "textContent": "Add to cart",
+                                  "id": 60
+                                }
+                              ],
+                              "id": 57
+                            }
+                          ],
+                          "id": 35
+                        }
+                      ],
+                      "id": 27
+                    },
+                    { "type": 3, "textContent": "\n", "id": 61 }
+                  ],
+                  "id": 10
+                }
+              ],
+              "id": 3
+            }
+          ],
+          "id": 1
+        },
+        "initialOffset": { "left": 0, "top": 0 }
+      },
+      "timestamp": 23960
+    }
+  ],
+  "context": {
+    "selector": "#add-to-cart",
+    "styles": {
+      "display": "flex",
+      "position": "relative",
+      "width": "470.094px",
+      "height": "57px",
+      "color": "rgb(255, 255, 255)",
+      "background-color": "rgb(36, 36, 34)",
+      "font-size": "18px",
+      "font-weight": "600",
+      "font-family": "Arial",
+      "line-height": "normal",
+      "padding": "1px 6px",
+      "margin": "0px",
+      "border-radius": "7px",
+      "z-index": "auto",
+      "opacity": "1",
+      "pointer-events": "auto"
+    },
+    "parentHTML": "<aside><small>…</small><h1>…</h1><div class=\"price\">…</div><p>…</p><div>…</div><div class=\"colors\">…</div><button id=\"add-to-cart\">…</button></aside>",
+    "component": null,
+    "x": 946,
+    "y": 447,
+    "viewport": { "width": 1200, "height": 548, "breakpoint": "desktop" }
+  }
+}

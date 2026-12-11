@@ -1,0 +1,17 @@
+{
+  "name": "@tracepin/widget",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Embeddable guest feedback widget",
+  "type": "module",
+  "dependencies": {
+    "@tracepin/capture-core": "workspace:*"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

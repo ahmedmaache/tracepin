@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Forma</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fff;
+        color: #242522;
+        font:
+          16px Arial,
+          sans-serif;
+      }
+      header {
+        height: 74px;
+        padding: 0 64px;
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid #eee;
+        gap: 42px;
+      }
+      header strong {
+        font: bold 34px Georgia;
+        letter-spacing: -2px;
+        margin-right: 28px;
+      }
+      header span {
+        font-weight: 500;
+        letter-spacing: 0.1px;
+      }
+      header svg:first-of-type {
+        margin-left: auto;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1.14fr 1fr;
+        gap: 66px;
+        padding: 33px 64px 38px;
+      }
+      .photo {
+        height: 404px;
+        position: relative;
+        overflow: hidden;
+        border-radius: 11px;
+      }
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 48%;
+      }
+      aside {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+      }
+      h1 {
+        font: 500 44px/1.15 Georgia;
+        margin: 12px 0 9px;
+        letter-spacing: -1.4px;
+      }
+      .price {
+        font-size: 23px;
+        letter-spacing: -0.3px;
+      }
+      p {
+        font-size: 18px;
+        color: #706f6b;
+        line-height: 1.5;
+        margin: 18px 0 23px;
+      }
+      small {
+        color: #73726e;
+        font-size: 14px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        background: #242422;
+        border: 0;
+        border-radius: 7px;
+        font: 600 18px Arial;
+        width: 100%;
+        height: 57px;
+        color: white;
+        position: relative;
+      }
+      .colors {
+        display: flex;
+        gap: 14px;
+        margin: 13px 3px 25px;
+      }
+      .colors i {
+        width: 27px;
+        height: 27px;
+        border-radius: 50%;
+        background: #c15330;
+      }
+      .colors i:first-child {
+        outline: 2px solid #2b2825;
+        outline-offset: 3px;
+      }
+      .colors i:nth-child(2) {
+        background: #d7c8b5;
+      }
+      .colors i:nth-child(3) {
+        background: #858e77;
+      }
+      .colors i:nth-child(4) {
+        background: #444544;
+      }
+      nav {
+        position: absolute;
+        bottom: 16px;
+        left: 50%;
+        display: flex;
+        gap: 7px;
+      }
+      nav i {
+        background: #ffffff88;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+      nav i:first-child {
+        background: white;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>forma.</strong><span>Shop</span><span>Collections</span
+      ><span>About</span
+      ><svg
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="1.6"
+        fill="none"
+      >
+        <circle cx="10" cy="10" r="7" />
+        <path d="M15 15l6 6" /></svg
+      ><svg
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="1.6"
+        fill="none"
+      >
+        <path d="M4 7h16l1 15H3L4 7ZM8 10V6a4 4 0 018 0v4" />
+      </svg>
+    </header>
+    <main>
+      <div class="photo">
+        <img alt="Terracotta sofa" src="/sofa.jpg" />
+        <nav><i></i><i></i><i></i></nav>
+      </div>
+      <aside>
+        <small>Living room &nbsp; / &nbsp; Sofas</small>
+        <h1>Luna Sofa</h1>
+        <div class="price">$1,299</div>
+        <p>
+          A low-profile silhouette with deep, generous seating. Upholstered in
+          soft, textured fabric.
+        </p>
+        <div><b>Color</b> &nbsp; Terracotta</div>
+        <div class="colors"><i></i><i></i><i></i><i></i></div>
+        <button id="add-to-cart">
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.6"
+            fill="none"
+          >
+            <path d="M4 7h16l1 15H3L4 7ZM8 10V6a4 4 0 018 0v4" /></svg
+          >Add to cart
+        </button>
+      </aside>
+    </main>
+  </body>
+</html>

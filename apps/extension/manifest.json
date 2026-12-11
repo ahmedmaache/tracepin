@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Tracepin · Instant Replay",
+  "version": "0.1.0",
+  "description": "Record the active tab after starting a session. Review or export the last two minutes.",
+  "permissions": ["activeTab", "scripting", "debugger", "downloads"],
+  "host_permissions": ["http://localhost/*", "http://127.0.0.1/*"],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tracepin"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoV1Mb1njmL1Ilp27q5AKUoKzE4X9OVu3G0fk04j3LqMhKd2HEwAPyQDdT4Z8eCoH2oZCHPc+QiIAZC2PNmp6fEJlStJZETBLywOtWnvODKqrAnq41KNrgHuak/UlNVvIiRqpIl9PnFmr4WUm2dvLANjVkaiVUyTvbcJfkz5kxdOj6F7I079RIMN9HzjIYctUX3TVdkWNUJGEexancwdRAa4ED7jksPzuh+5XGiA7GfqikIbTUprQ3U6ueRZtrLVLr7s7qXkxB7o9AHLYpVQ81c/WnFmnEYPsM+KjJorKPcB95bnSdS6jFWFO9E4QvSkYnfZZrd+6QJUJ/7DqMMivXQIDAQAB",
+  "optional_host_permissions": ["https://*/*"]
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Tracepin</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        width: 320px;
+        padding: 20px;
+        font: 14px system-ui;
+        color: #1b2237;
+        margin: 0;
+      }
+      h2 {
+        margin: 0 0 10px;
+        letter-spacing: -0.6px;
+      }
+      button,
+      input,
+      textarea {
+        display: block;
+        width: 100%;
+        margin: 8px 0;
+        border: 1px solid #d7d8e2;
+        border-radius: 8px;
+        background: white;
+        font: inherit;
+        padding: 10px;
+      }
+      button {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      #start,
+      #send {
+        background: #5a47da;
+        color: white;
+      }
+      small,
+      p {
+        color: #5b6479;
+      }
+      summary {
+        cursor: pointer;
+      }
+      #message {
+        overflow-wrap: anywhere;
+        color: #5a47da;
+      }
+      button[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Tracepin</h2>
+    <strong id="status"></strong>
+    <p>
+      Keep the last 120 seconds of this page. Click the affected element to
+      include its context.
+    </p>
+    <button id="start">Start instant replay</button>
+    <div id="recording" hidden>
+      <input
+        id="title"
+        aria-label="Report title"
+        placeholder="What went wrong?"
+        maxlength="150"
+      />
+      <textarea
+        id="details"
+        placeholder="Steps or expected behavior"
+        aria-label="Description"
+      ></textarea>
+      <button id="shot">Capture masked screenshot</button>
+      <details>
+        <summary>Project settings</summary>
+        <input
+          aria-label="API URL"
+          id="api"
+          value="http://localhost:3100"
+        /><input id="project" aria-label="Project" value="demo" />
+      </details>
+      <button id="send">Send report</button
+      ><button id="export">Export offline HTML</button
+      ><button id="stop">Stop and discard</button>
+    </div>
+    <div role="status" id="message"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>

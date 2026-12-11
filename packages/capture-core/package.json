@@ -1,0 +1,24 @@
+{
+  "name": "@tracepin/capture-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser recording and telemetry normalization",
+  "type": "module",
+  "dependencies": {
+    "@tracepin/pii-masking": "workspace:*",
+    "rrweb": "2.4.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "4.1.12"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./recorder": "./dist/recorder.js"
+  },
+  "sideEffects": false
+}

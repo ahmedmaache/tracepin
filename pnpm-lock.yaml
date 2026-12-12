@@ -50,6 +50,9 @@ importers:
       '@tracepin/capture-core':
         specifier: workspace:*
         version: link:../../packages/capture-core
+      '@tracepin/pii-masking':
+        specifier: workspace:*
+        version: link:../../packages/pii-masking
       hono:
         specifier: ^5.0.1
         version: 5.0.1

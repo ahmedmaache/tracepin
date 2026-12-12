@@ -141,6 +141,48 @@ function CopyButton({
     </button>
   );
 }
+function Gemini({ id }: { id: string }) {
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState("");
+  const [error, setError] = useState(false);
+  async function generate() {
+    setBusy(true);
+    setError(false);
+    try {
+      const response = await api<{ analysis: string }>(
+        "/" + encodeURIComponent(id) + "/gemini",
+        "POST",
+      );
+      setResult(response.analysis);
+    } catch {
+      setError(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <section>
+      <h3>Gemini analysis</h3>
+      <p>
+        Send the masked title, viewport size and up to 20 event summaries to
+        Google. Review suggestions before applying them.
+      </p>
+      <button className="btn primary" disabled={busy} onClick={generate}>
+        {busy ? "Analyzing…" : result ? "Analyze again" : "Analyze with Gemini"}
+      </button>
+      {error && (
+        <p role="alert">
+          Gemini is unavailable. The original brief is still available below.
+        </p>
+      )}
+      {result && (
+        <pre aria-live="polite" style={{ whiteSpace: "pre-wrap" }}>
+          {result}
+        </pre>
+      )}
+    </section>
+  );
+}
 function Brief({ r }: { r: Detail }) {
   const [tab, set] = useState("Overview");
   const data = r.brief;
@@ -161,6 +203,7 @@ function Brief({ r }: { r: Detail }) {
         <>
           <h3>{r.title}</h3>
           <p>{r.description}</p>
+          {r.geminiEnabled && <Gemini key={r.id} id={r.id} />}
           <h3>Reproduction steps</h3>
           <ol>
             {data.repro.map((s, i) => (

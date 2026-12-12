@@ -8,7 +8,17 @@ const e = process.env;
 e.DATA_DIR = resolve(e.DATA_DIR || ".data");
 mkdirSync(e.DATA_DIR, { recursive: true });
 const keys = e.DATA_DIR + "/local.env";
-if (!existsSync(keys))
+if (
+  e.K_SERVICE &&
+  (!e.DATABASE_URL ||
+    (!e.DASHBOARD_PASSWORD && e.TRACEPIN_ACCESS !== "cloud-run-iam") ||
+    !e.API_KEY ||
+    !e.READONLY_KEY ||
+    !e.INGEST_SECRET ||
+    !existsSync(e.DATA_DIR + "/objects"))
+)
+  throw Error("Missing Cloud Run database, object mount or secrets");
+if (!existsSync(keys) && !e.K_SERVICE)
   writeFileSync(
     keys,
     ["API_KEY", "READONLY_KEY", "INGEST_SECRET"]
@@ -16,7 +26,7 @@ if (!existsSync(keys))
       .join("\n"),
     { mode: 0o600 },
   );
-process.loadEnvFile(keys);
+if (!e.K_SERVICE) process.loadEnvFile(keys);
 e.NEXT_TELEMETRY_DISABLED = "1";
 e.SEED_DEMO ??= e.DATABASE_URL || e.S3_BUCKET ? "false" : "true";
 e.API_BASE_URL ??= "http://127.0.0.1:" + (e.API_PORT || 3100);
@@ -24,11 +34,25 @@ e.ALLOWED_ORIGINS ??= "http://localhost:3000,http://127.0.0.1:3000";
 e.ALLOWED_ORIGINS += ",chrome-extension://jnijccmpfliccgebcpbdfopcigicndlc";
 const processes = [];
 const launch = (name, ...args) => {
-  const proc = spawn(
-    "pnpm",
-    ["--filter", "@tracepin/" + name, "run", mode, ...args],
-    { stdio: "inherit", env: e, detached: true },
-  );
+  const proc =
+    mode === "start"
+      ? spawn(
+          process.execPath,
+          name === "api"
+            ? ["dist/server.js"]
+            : ["node_modules/next/dist/bin/next", "start", ...args],
+          {
+            cwd: resolve("apps", name),
+            stdio: "inherit",
+            env: e,
+            detached: true,
+          },
+        )
+      : spawn("pnpm", ["--filter", "@tracepin/" + name, "run", mode, ...args], {
+          stdio: "inherit",
+          env: e,
+          detached: true,
+        });
   processes.push(proc);
   proc.once("exit", (code) => stop(code ?? 0));
 };

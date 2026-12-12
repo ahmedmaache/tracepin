@@ -10,6 +10,7 @@
     "@hono/node-server": "^2.1.11",
     "@jridgewell/trace-mapping": "^0.3.31",
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "@tracepin/pii-masking": "workspace:*",
     "@tracepin/capture-core": "workspace:*",
     "hono": "^5.0.1",
     "jose": "^6.3.1",

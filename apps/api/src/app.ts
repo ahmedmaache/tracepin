@@ -1,3 +1,4 @@
+import { analyze } from "./gemini.js";
 import type { Store, Filters } from "./storage.js";
 import { hash } from "./storage.js";
 import { ingestApp, same, random, type Settings } from "./ingest.js";
@@ -40,6 +41,7 @@ export function createApp(store: Store, env: Settings) {
     if (!report) return c.notFound();
     return c.json({
       ...report,
+      geminiEnabled: Boolean(process.env.GEMINI_API_KEY),
       brief: brief(report),
       integrations: providers.map((provider) => ({
         provider,
@@ -47,6 +49,17 @@ export function createApp(store: Store, env: Settings) {
       })),
       links: await links.links(report.id),
     });
+  });
+  app.post("/reports/:id/gemini", async (c) => {
+    const key = process.env.GEMINI_API_KEY;
+    if (!key) return c.json({ error: "Gemini is disabled" }, 503);
+    const report = await store.report(c.req.param("id"));
+    if (!report) return c.notFound();
+    try {
+      return c.json({ analysis: await analyze(report, key) });
+    } catch {
+      return c.json({ error: "Gemini analysis unavailable" }, 502);
+    }
   });
   app.patch("/reports/:id", async (c) => {
     const parsed = z

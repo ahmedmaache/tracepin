@@ -77,3 +77,31 @@ test("report a dashboard element using the built-in guest flow", async ({
     page.getByRole("heading", { name: "Logo alignment" }),
   ).toBeVisible();
 });
+test("Gemini analysis is opt-in and the local brief survives a provider error", async ({
+  page,
+}) => {
+  let requests = 0;
+  await page.route("**/api/reports/TP-128", async (route) => {
+    const response = await route.fetch();
+    const report = await response.json();
+    await route.fulfill({ response, json: { ...report, geminiEnabled: true } });
+  });
+  await page.route("**/api/reports/TP-128/gemini", async (route) => {
+    expect(route.request().method()).toBe("POST");
+    requests++;
+    if (requests === 1)
+      await route.fulfill({ json: { analysis: "Check the cart response." } });
+    else await route.fulfill({ status: 502, json: { error: "Unavailable" } });
+  });
+  await page.goto("/#TP-128");
+  await page.getByRole("button", { name: "AI brief" }).click();
+  const button = page.getByRole("button", { name: "Analyze with Gemini" });
+  await expect(button).toBeVisible();
+  expect(requests).toBe(0);
+  await button.click();
+  await expect(page.getByText("Check the cart response.")).toBeVisible();
+  await page.getByRole("button", { name: "Analyze again" }).click();
+  await expect(page.getByText(/Gemini is unavailable/)).toBeVisible();
+  await expect(page.getByText("Reproduction steps")).toBeVisible();
+  expect(requests).toBe(2);
+});

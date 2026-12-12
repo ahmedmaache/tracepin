@@ -1,6 +1,7 @@
 import type { Report, State } from "@tracepin/capture-core";
 export type Summary = Omit<Report, "events" | "replay">;
 export interface Detail extends Report {
+  geminiEnabled?: boolean;
   brief: {
     repro: string[];
     stack: string | null;

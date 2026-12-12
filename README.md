@@ -102,3 +102,7 @@ pnpm check
 This builds all six workspaces, type-checks them, runs Vitest unit, fuzz and real-browser tests, and starts an isolated API, dashboard and deterministic fixture on ports 3210, 3200 and 3215 for Playwright. Tests use Playwright's full Chromium for the unpacked extension. Provider tests use mocked responses and a local OAuth signing fixture. The GitHub Actions workflow runs the same checks.
 
 The demo uses a [sofa photo from Unsplash](https://images.unsplash.com/photo-1567016432779-094069958ea5?w=750&q=85&fit=crop). To regenerate the sample recording after building the widget, run `node seeds/record.mjs` from `apps/api`.
+
+## Google AI Studio and deployment
+
+[Set up Gemini, Google Cloud Run or a private Debian installation](deploy/README.md). Gemini is optional. The AI brief works locally without a key. With a key configured, choose **AI brief → Analyze with Gemini** to send a limited summary for a suggested diagnosis.

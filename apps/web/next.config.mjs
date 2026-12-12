@@ -1,6 +1,5 @@
 export default (phase) => ({
   distDir: phase === "phase-development-server" ? ".next-dev" : ".next",
-  output: "standalone",
   devIndicators: false,
   poweredByHeader: false,
   experimental: { cpus: 2 },

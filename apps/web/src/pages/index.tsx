@@ -158,7 +158,12 @@ export default function Home() {
             onChange={(e) => {
               const p = e.target.value;
               setProject(p);
-              open(reports.find((r) => !p || r.project === p)?.id ?? "");
+              const nextId =
+                reports.find((r) => !p || r.project === p)?.id ?? "";
+              if (board) {
+                select(nextId);
+                history.replaceState(null, "", nextId ? "#" + nextId : "#");
+              } else open(nextId);
             }}
           >
             <option value="">All projects</option>

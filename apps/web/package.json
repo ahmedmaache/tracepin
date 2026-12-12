@@ -19,8 +19,9 @@
   },
   "scripts": {
     "dev": "next dev --webpack",
-    "build": "next build --webpack",
+    "build": "NODE_ENV=production next build --webpack",
     "start": "next start",
+    "test": "tsx --test proxy.test.ts",
     "typecheck": "tsc --noEmit"
   }
 }

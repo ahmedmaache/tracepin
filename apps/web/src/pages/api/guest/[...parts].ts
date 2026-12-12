@@ -12,7 +12,21 @@ export default async function guest(req: NextApiRequest, res: NextApiResponse) {
     return res.status(404).end();
   const origin = req.headers.origin;
   const allowed = process.env.ALLOWED_ORIGINS?.split(",") ?? [];
-  const same = req.headers["sec-fetch-site"] === "same-origin";
+  const fetchSite = req.headers["sec-fetch-site"];
+  const forwardedHost = String(
+    req.headers["x-forwarded-host"] ?? req.headers.host ?? "",
+  )
+    .split(",")[0]
+    ?.trim();
+  const same =
+    fetchSite === "same-origin" ||
+    (!fetchSite &&
+      Boolean(
+        origin &&
+        forwardedHost &&
+        (origin === "https://" + forwardedHost ||
+          origin === "http://" + forwardedHost),
+      ));
   if (!asset && !same && origin && !allowed.includes(origin))
     return res.status(403).end();
   if (origin && allowed.includes(origin)) {

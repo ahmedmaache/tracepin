@@ -127,15 +127,27 @@ function CopyButton({
   label?: string;
 }) {
   const [copied, set] = useState(false);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = value;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.append(area);
+      area.select();
+      try {
+        document.execCommand("copy");
+      } finally {
+        area.remove();
+      }
+    }
+    set(true);
+    setTimeout(() => set(false), 1800);
+  }
   return (
-    <button
-      className="btn"
-      onClick={async () => {
-        await navigator.clipboard.writeText(value);
-        set(true);
-        setTimeout(() => set(false), 1800);
-      }}
-    >
+    <button className="btn" onClick={copy}>
       {copied ? <Check size={16} /> : <Copy size={16} />}
       {copied ? "Copied" : label}
     </button>

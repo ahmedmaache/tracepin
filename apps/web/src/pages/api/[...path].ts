@@ -28,14 +28,19 @@ export default async function handler(
   }
   if (req.method !== "GET" && req.headers["x-tracepin"] !== "dashboard")
     return res.status(403).end();
-  const r = await fetch(process.env.API_BASE_URL + "/" + parts.join("/"), {
-    method: req.method ?? "GET",
-    headers: {
-      Authorization: "Bearer " + process.env.API_KEY,
-      "Content-Type": "application/json",
+  const queryIndex = req.url?.indexOf("?") ?? -1;
+  const search = queryIndex >= 0 ? req.url!.slice(queryIndex) : "";
+  const r = await fetch(
+    process.env.API_BASE_URL + "/" + parts.join("/") + search,
+    {
+      method: req.method ?? "GET",
+      headers: {
+        Authorization: "Bearer " + process.env.API_KEY,
+        "Content-Type": "application/json",
+      },
+      ...(req.method === "PATCH" ? { body: JSON.stringify(req.body) } : {}),
     },
-    ...(req.method === "PATCH" ? { body: JSON.stringify(req.body) } : {}),
-  });
+  );
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("Content-Type", "application/json");
   res.status(r.status).send(await r.text());

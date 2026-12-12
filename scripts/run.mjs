@@ -7,8 +7,15 @@ const require = createRequire(import.meta.url);
 if (existsSync(".env")) process.loadEnvFile(".env");
 const mode = process.argv[2];
 const e = process.env;
+const explicitDataDir = Boolean(e.DATA_DIR);
 e.DATA_DIR = resolve(e.DATA_DIR || ".data");
-mkdirSync(e.DATA_DIR, { recursive: true });
+try {
+  mkdirSync(e.DATA_DIR, { recursive: true });
+} catch (err) {
+  if (explicitDataDir) throw err;
+  e.DATA_DIR = "/tmp/tracepin";
+  mkdirSync(e.DATA_DIR, { recursive: true });
+}
 const keys = e.DATA_DIR + "/local.env";
 const cloudRun = Boolean(e.K_SERVICE && (e.DATABASE_URL || e.TRACEPIN_ACCESS));
 if (
@@ -84,8 +91,10 @@ for (let i = 0; i < 150 && !stopping; i++) {
       .catch(() => false)
   ) {
     const webPort =
-      mode === "dev" ? (e.WEB_PORT ?? "3000") : (e.PORT ?? "3000");
-    launch("web", "-p", webPort, "-H", e.WEB_HOST ?? "0.0.0.0");
+      mode === "dev"
+        ? e.WEB_PORT || "3000"
+        : e.PORT || (e.K_SERVICE ? "8080" : "3000");
+    launch("web", "-p", webPort, "-H", e.WEB_HOST || "0.0.0.0");
     break;
   }
   await new Promise((r) => setTimeout(r, 250));

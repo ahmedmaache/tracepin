@@ -2,7 +2,7 @@ import type { Report } from "@tracepin/capture-core";
 import { sanitizeText } from "@tracepin/pii-masking";
 
 export async function analyze(report: Report, key: string) {
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-4-hydrogen";
   if (!/^gemini-[a-z0-9.-]+$/.test(model)) throw Error("Invalid model");
   const summary = {
     title: sanitizeText(report.title).slice(0, 180),
@@ -39,7 +39,6 @@ export async function analyze(report: Report, key: string) {
         contents: [
           { role: "user", parts: [{ text: JSON.stringify(summary) }] },
         ],
-        generationConfig: { maxOutputTokens: 2048 },
       }),
     },
   );

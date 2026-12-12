@@ -3,7 +3,7 @@ test("replay controls, timeline filters, board, AI brief and revocable shares", 
   page,
   request,
 }) => {
-  await page.goto("/#TP-128");
+  await page.goto("/#TP-128", { waitUntil: "domcontentloaded" });
   await expect(
     page.frameLocator(".stage iframe").locator("#add-to-cart"),
   ).toContainText("Add to cart");
@@ -18,6 +18,10 @@ test("replay controls, timeline filters, board, AI brief and revocable shares", 
   await expect(page.locator(".payload")).toContainText("ProductForm.tsx");
   await expect(page.getByLabel("Replay position")).toHaveValue("7210");
   await page.getByRole("button", { name: "AI brief" }).click();
+  await expect(page.getByText("Reproduction steps")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Analyze with Gemini" }),
+  ).toHaveCount(0);
   await page.getByText("Regression test").click();
   await expect(page.locator(".modal pre")).toContainText("await page.locator");
   await page.getByLabel("Close", { exact: true }).click();
@@ -93,7 +97,7 @@ test("Gemini analysis is opt-in and the local brief survives a provider error", 
       await route.fulfill({ json: { analysis: "Check the cart response." } });
     else await route.fulfill({ status: 502, json: { error: "Unavailable" } });
   });
-  await page.goto("/#TP-128");
+  await page.goto("/#TP-128", { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: "AI brief" }).click();
   const button = page.getByRole("button", { name: "Analyze with Gemini" });
   await expect(button).toBeVisible();

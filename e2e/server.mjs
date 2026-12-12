@@ -19,6 +19,7 @@ Object.assign(process.env, {
   DATABASE_URL: "",
   S3_BUCKET: "",
   DASHBOARD_PASSWORD: "",
+  GEMINI_API_KEY: "",
 });
 const server = createServer((req, res) => {
   const path = req.url.split("?")[0];

@@ -4,16 +4,16 @@ Tracepin is a single-workspace visual bug tracker. Pin an element or rewind a se
 
 ## Run locally
 
-Use Node 24 and pnpm 11.25.0 on Linux or macOS.
+Use Node 24 with npm 11. Run workspace commands from the repository root.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm dev
+npm ci
+npm run dev
 ```
 
 Open http://localhost:3000. **TP-128** includes a real recording of the demo storefront and simulated diagnostics. The other examples demonstrate triage without playback. Click a timeline row to inspect its payload and seek to the corresponding frame. Choose **AI brief** for reproduction steps, element context, stack, HAR and a regression draft. **New report** lets you pin a dashboard element. The overflow menu opens discussion, pull requests and issue sync. Drag issues between columns on the **Board** or choose a status directly.
 
-For production builds run `pnpm build` followed by `pnpm start`. The launcher runs Next.js on port 3000 and Hono on 3100. Copy `.env.example` to `.env` for overrides. Local data lives under `.data/`. The launcher generates independent random write, read-only and ingest keys in `.data/local.env` with mode 0600. Keep that file private.
+For production builds run `npm run build` followed by `npm start`. The launcher runs Next.js on port 3000 and Hono on 3100. Copy `.env.example` to `.env` for overrides. Local data lives under `.data/`. The launcher generates independent random write, read-only and ingest keys in `.data/local.env` with mode 0600. Keep that file private.
 
 ## Guest widget
 
@@ -95,11 +95,13 @@ Before publishing, set `DASHBOARD_PASSWORD` for the web API proxy's Basic authen
 ## Verification
 
 ```sh
-pnpm exec playwright install chromium
-pnpm check
+npm exec -- playwright install chromium
+npm run check
 ```
 
-This builds all six workspaces, type-checks them, runs Vitest unit, fuzz and real-browser tests, and starts an isolated API, dashboard and deterministic fixture on ports 3210, 3200 and 3215 for Playwright. Tests use Playwright's full Chromium for the unpacked extension. Provider tests use mocked responses and a local OAuth signing fixture. The GitHub Actions workflow runs the same checks.
+On Linux, add `--with-deps` before `chromium` to install missing system libraries. If Node runs out of memory while starting the embedded test databases, try setting `NODE_OPTIONS` to `--v8-pool-size=1 --max-semi-space-size=4` for the check only.
+
+The check builds and type-checks all six workspaces, runs the Next.js proxy tests and Vitest unit, fuzz and real-browser tests, and starts an isolated API, dashboard and deterministic fixture on ports 3210, 3200 and 3215 for Playwright. Tests use Playwright's full Chromium for the unpacked extension. The test server disables live Gemini calls. Provider tests use mocked responses and a local OAuth signing fixture. The GitHub Actions workflow runs the same checks.
 
 The demo uses a [sofa photo from Unsplash](https://images.unsplash.com/photo-1567016432779-094069958ea5?w=750&q=85&fit=crop). To regenerate the sample recording after building the widget, run `node seeds/record.mjs` from `apps/api`.
 

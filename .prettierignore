@@ -1,7 +1,8 @@
 dist
 coverage
 .next
-pnpm-lock.yaml
+.next-dev
+package-lock.json
 test-results
 playwright-report
 .data

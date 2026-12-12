@@ -8,7 +8,13 @@ Keep GitHub as the source of truth. The [AI Studio key page](https://aistudio.go
 
 In **AI brief**, **Analyze with Gemini** makes a single request. Tracepin sends the masked title, viewport dimensions and at most 20 selected event summaries. Free text can still contain sensitive business information. Network events contribute only their kind and status. The response is advisory plain text. It cannot update reports or execute code. Without the key the local implementation brief stays available. To choose a model available in your project, set GEMINI_MODEL to its bare model ID.
 
-To continue development in an AI coding workspace that accepts project files, use a source archive from GitHub and [the project instructions](AI_STUDIO.md). The Gemini API connection does not synchronize an AI Studio workspace. Check proposed changes in a separate branch before merging.
+### Connect the existing repository
+
+1. Open [Google AI Studio Build](https://aistudio.google.com/apps). In the prompt box choose **+ → Import from GitHub**. Authorize GitHub for **ahmedmaache/tracepin** and select [the existing repository](https://github.com/ahmedmaache/tracepin) and its main branch.
+2. Use the [first prompt and project instructions](AI_STUDIO.md). Keep credentials out of the prompt.
+3. Open **Settings → GitHub** and verify the linked repository. If the import is unlinked, link the existing repository. Pull before editing and push completed work for review. The Gemini API key only enables report analysis.
+
+[Google's GitHub sync instructions](https://ai.google.dev/gemini-api/docs/aistudio-build-mode#github-integration) explain how to review conflicts. Sync is explicit. AI Studio and Codex do not share a live editor.
 
 ## Private Google Cloud deployment
 

@@ -29,15 +29,16 @@ unlink node.tar.xz
 cd "$base"
 rmdir "$tmp"
 export PATH="$base/node/bin:/usr/bin:/bin"
-npm install -g --ignore-scripts pnpm@11.25.0
 /usr/sbin/useradd --system --create-home --home-dir /var/lib/tracepin --shell /usr/sbin/nologin tracepin
 install -d -o tracepin -g tracepin "$base/app"
 cd "$base/app"
 as_app() { /usr/sbin/runuser -u tracepin -- env -i HOME=/var/lib/tracepin PATH="$PATH" NEXT_TELEMETRY_DISABLED=1 "$@"; }
-as_app git clone --no-checkout https://github.com/ahmedmaache/tracepin.git .
-as_app git checkout --detach 0aac63f303b9dbf79f0562b9d7c976c1efd73010
-as_app pnpm install --frozen-lockfile
-as_app pnpm build
+as_app git init -q
+as_app git remote add origin https://github.com/ahmedmaache/tracepin.git
+as_app git fetch --depth=1 origin e1b2404002b6e3a77baafbd33c2c9becc994f5a8
+as_app git checkout --detach FETCH_HEAD
+as_app npm ci
+as_app npm run build
 cd "$base"
 cat > "$unit" <<'UNIT'
 [Unit]

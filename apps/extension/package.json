@@ -5,9 +5,9 @@
   "description": "Chromium Manifest V3 recorder and offline export",
   "type": "module",
   "dependencies": {
-    "@tracepin/capture-core": "workspace:*",
+    "@tracepin/capture-core": "*",
     "@rrweb/replay": "2.4.0",
-    "@tracepin/pii-masking": "workspace:*"
+    "@tracepin/pii-masking": "*"
   },
   "scripts": {
     "build": "node build.mjs",

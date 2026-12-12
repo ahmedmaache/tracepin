@@ -5,7 +5,7 @@
   "description": "Browser recording and telemetry normalization",
   "type": "module",
   "dependencies": {
-    "@tracepin/pii-masking": "workspace:*",
+    "@tracepin/pii-masking": "*",
     "rrweb": "2.4.0"
   },
   "scripts": {

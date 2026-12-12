@@ -1,19 +1,18 @@
 {
   "name": "tracepin",
   "private": true,
-  "packageManager": "pnpm@11.25.0",
   "engines": {
     "node": ">=22.13.0"
   },
   "scripts": {
-    "build": "pnpm -r run build",
-    "typecheck": "pnpm -r run typecheck && tsc -p tsconfig.e2e.json",
-    "test": "pnpm -r run test",
-    "test:browser": "pnpm -r run test:browser",
-    "check": "pnpm build && pnpm typecheck && pnpm test && pnpm test:browser && pnpm test:e2e",
+    "build": "npm run build --workspace=packages/pii-masking && npm run build --workspace=packages/capture-core && npm run build --workspace=apps/widget && npm run build --workspace=apps/extension && npm run build --workspace=apps/api && npm run build --workspace=apps/web",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p tsconfig.e2e.json",
+    "test": "npm run test --workspaces --if-present",
+    "test:browser": "npm run test:browser --workspaces --if-present",
+    "check": "npm run build && npm run typecheck && npm test && npm run test:browser && npm run test:e2e",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "dev": "pnpm --filter @tracepin/widget... --filter @tracepin/extension... run build && node scripts/run.mjs dev",
+    "dev": "npm run build --workspace=packages/pii-masking && npm run build --workspace=packages/capture-core && npm run build --workspace=apps/widget && npm run build --workspace=apps/extension && node scripts/run.mjs dev",
     "start": "node scripts/run.mjs start",
     "test:e2e": "playwright test"
   },
@@ -25,5 +24,9 @@
     "tsx": "^4.23.15",
     "typescript": "~5.9.3",
     "ws": "^8.23.2"
-  }
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ]
 }

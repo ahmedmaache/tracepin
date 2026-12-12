@@ -6,6 +6,7 @@ import {
 } from "@playwright/test";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import type { Capture } from "../packages/capture-core/src/index.js";
 const api = "http://127.0.0.1:3210";
 const fixture = "http://127.0.0.1:3215/";
@@ -142,7 +143,7 @@ for (const reduced of [false, true]) {
         const viewer = await context.newPage();
         viewer.on("pageerror", (e) => console.log("Offline viewer", e.message));
         await viewer.route(/^https?:/, (route) => route.abort());
-        await viewer.goto("file://" + local);
+        await viewer.goto(pathToFileURL(local).href);
         const manifest = JSON.parse(
           (await viewer.locator("#ai-manifest").textContent())!,
         );

@@ -18,6 +18,10 @@ test("replay controls, timeline filters, board, AI brief and revocable shares", 
   await expect(page.locator(".payload")).toContainText("ProductForm.tsx");
   await expect(page.getByLabel("Replay position")).toHaveValue("7210");
   await page.getByRole("button", { name: "AI brief" }).click();
+  await expect(page.getByText("Reproduction steps")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Analyze with Gemini" }),
+  ).toHaveCount(0);
   await page.getByText("Regression test").click();
   await expect(page.locator(".modal pre")).toContainText("await page.locator");
   await page.getByLabel("Close", { exact: true }).click();

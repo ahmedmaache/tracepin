@@ -1,5 +1,5 @@
 name: Verification
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -14,3 +14,15 @@ jobs:
       - run: npm ci
       - run: npm exec -- playwright install --with-deps chromium
       - run: npm run check
+  container-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t tracepin:ci .
+      - name: Verify owner access inside the production image
+        run: |
+          DASHBOARD_PASSWORD=$(openssl rand -hex 24)
+          export DASHBOARD_PASSWORD
+          container=$(docker run -d --network none -e DASHBOARD_PASSWORD tracepin:ci)
+          trap 'docker rm -f "$container" >/dev/null' EXIT
+          docker exec "$container" node e2e/owner.mjs

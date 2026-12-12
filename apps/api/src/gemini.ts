@@ -36,6 +36,7 @@ export async function analyze(report: Report, key: string) {
             },
           ],
         },
+        generationConfig: { maxOutputTokens: 2048 },
         contents: [
           { role: "user", parts: [{ text: JSON.stringify(summary) }] },
         ],

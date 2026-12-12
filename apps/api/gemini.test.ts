@@ -59,6 +59,9 @@ it("sends a limited masked summary to Gemini and filters thoughts", async () => 
   expect(url + opts.body).not.toMatch(/private|person@example|test-secret/);
   expect(opts.headers).toMatchObject({ "x-goog-api-key": "test-secret" });
   expect(opts.body).toContain("500");
+  expect(JSON.parse(String(opts.body))).toMatchObject({
+    generationConfig: { maxOutputTokens: 2048 },
+  });
 });
 it("does not expose provider errors", async () => {
   vi.stubEnv("GEMINI_API_KEY", "test-secret");

@@ -37,34 +37,29 @@ e.ALLOWED_ORIGINS ??= "http://localhost:3000,http://127.0.0.1:3000";
 e.ALLOWED_ORIGINS += ",chrome-extension://jnijccmpfliccgebcpbdfopcigicndlc";
 const processes = [];
 const launch = (name, ...args) => {
-  const proc =
-    mode === "start"
-      ? spawn(
-          process.execPath,
-          name === "api"
-            ? ["dist/server.js"]
-            : [require.resolve("next/dist/bin/next"), "start", ...args],
-          {
-            cwd: resolve("apps", name),
-            stdio: "inherit",
-            env: e,
-            detached: true,
-          },
-        )
-      : spawn(
-          "npm",
-          [
-            "run",
-            mode,
-            "--workspace=@tracepin/" + name,
-            ...(args.length ? ["--", ...args] : []),
-          ],
-          {
-            stdio: "inherit",
-            env: e,
-            detached: true,
-          },
-        );
+  const entry =
+    name === "api"
+      ? mode === "start"
+        ? ["dist/server.js"]
+        : [
+            require.resolve("tsx/cli", {
+              paths: [resolve("apps/api"), process.cwd()],
+            }),
+            "src/server.ts",
+          ]
+      : [
+          require.resolve("next/dist/bin/next", {
+            paths: [resolve("apps/web"), process.cwd()],
+          }),
+          mode === "start" ? "start" : "dev",
+          ...(mode === "dev" ? ["--webpack"] : []),
+          ...args,
+        ];
+  const proc = spawn(process.execPath, entry, {
+    cwd: resolve("apps", name),
+    stdio: "inherit",
+    env: e,
+  });
   processes.push(proc);
   proc.once("exit", (code) => stop(code ?? 0));
 };
@@ -74,12 +69,13 @@ function stop(code) {
   stopping = true;
   for (const proc of processes)
     try {
-      process.kill(-proc.pid, "SIGTERM");
+      proc.kill("SIGTERM");
     } catch {}
   process.exitCode = code;
 }
 process.on("SIGINT", () => stop(0));
 process.on("SIGTERM", () => stop(0));
+process.on("SIGHUP", () => stop(0));
 launch("api");
 for (let i = 0; i < 150 && !stopping; i++) {
   if (
